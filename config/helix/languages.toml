@@ -55,23 +55,20 @@ command = "deno"
 args = ["lsp"]
 config.deno.enable = true
 
-# <https://www.roc-lang.org/install#editor-extensions>
-# <https://github.com/faldor20/tree-sitter-roc>
-[language-server.roc-ls]
-command = "roc_language_server"
+# <https://www.roc-lang.org/editors>
+[language-server.roc]
+command = "roc"
+args = ["experimental-lsp"]
 
 [[language]]
 name = "roc"
 scope = "source.roc"
-injection-regex = "roc"
 file-types = ["roc"]
 shebangs = ["roc"]
-roots = []
 comment-token = "#"
-language-servers = ["roc-ls"]
-indent = { tab-width = 2, unit = "  " }
+indent = { tab-width = 4, unit = "    " }
+language-servers = ["roc"]
 auto-format = true
-formatter = { command = "roc", args =[ "format", "--stdin", "--stdout"]}
 
 [language.auto-pairs]
 '(' = ')'
@@ -81,7 +78,7 @@ formatter = { command = "roc", args =[ "format", "--stdin", "--stdout"]}
 
 [[grammar]]
 name = "roc"
-source = { git = "https://github.com/faldor20/tree-sitter-roc.git", rev = "94634c7e882d3c55066aa074cab4911284326deb" }
+source = { git = "https://github.com/faldor20/tree-sitter-roc.git", rev = "19cc6243c82b2f706810ea71fb8d89000b68b335" }
 
 [language-server.dprint]
 command = "dprint"
